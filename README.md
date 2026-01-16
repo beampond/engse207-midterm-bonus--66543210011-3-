@@ -1,114 +1,152 @@
-# 🎓 Student Management System  
-### Layered Architecture (3-Tier)
+# 🎁 ENGSE207 Software Architecture – MIDTERM BONUS EXAM
+## Client–Server Architecture (Version 2)
 
 ---
 
-## 📌 Project Information
-- **Student Name:** ณํฏธพงษ์ เรือนเทศ
-- **Student ID:** 66543210011-3
-- **Course:** ENGSE207 Software Architecture
+## 👤 ข้อมูลนักศึกษา
+- **ชื่อ-นามสกุล:** นาย ณัฏธพงษ์ เรือนเทศ
+- **รหัสนักศึกษา:** 66543210011-3
+- **หมู่เรียน:** sec 2
+---
+
+## 🎯 วัตถุประสงค์ของงาน
+
+งานนี้เป็นการ Refactor ระบบ **Student Management System**  
+จากเดิมที่เป็น **Layered Architecture**  
+ให้เป็น **Client–Server Architecture** ตามโจทย์ Bonus Exam
+
+วัตถุประสงค์หลัก:
+1. แยก Frontend และ Backend ออกจากกันอย่างชัดเจน
+2. สร้าง Backend ในรูปแบบ RESTful API
+3. ให้ Frontend ติดต่อ Backend ผ่าน HTTP (JSON)
+4. รองรับการ Deploy Backend บน Virtual Machine (VM)
 
 ---
 
-## 🏗 Architecture Style
-**Layered Architecture (3-Tier)**
+## 🏗 สถาปัตยกรรมระบบ
 
-แยกโครงสร้างระบบออกเป็น 3 ชั้นหลัก เพื่อความชัดเจนในการพัฒนา ดูแลรักษา และขยายระบบในอนาคต
+### Before: Layered Architecture
+- Frontend และ Backend อยู่ในโปรเจกต์เดียวกัน
+- UI เรียกใช้งาน Service และ Database โดยตรง
+- ไม่เหมาะกับการ Deploy หรือ Scale
+
+### After: Client–Server Architecture
+- **Backend (Server):**
+  - Node.js + Express
+  - ทำหน้าที่ให้บริการ REST API
+  - รันบน Virtual Machine
+- **Frontend (Client):**
+  - HTML, CSS, JavaScript
+  - เรียก API ผ่าน HTTP
+  - รันบน Local Machine
 
 ---
 
-## 📂 Project Structure
+## 📁 โครงสร้างโปรเจกต์
 
-# 🎓 Student Management System  
-### Layered Architecture (3-Tier)
----
-
-## 🏗 Architecture Style
-**Layered Architecture (3-Tier)**
-
-แยกโครงสร้างระบบออกเป็น 3 ชั้นหลัก เพื่อความชัดเจนในการพัฒนา ดูแลรักษา และขยายระบบในอนาคต
-
-
-## 📂 Project Structure
-
-src/
-├── presentation/
-│ ├── routes/
-│ ├── controllers/
+midterm-bonus-<student-id>/
+├── backend/ # Server (VM)
+│ ├── server.js
+│ ├── package.json
+│ └── src/
+│ └── presentation/
 │ └── middlewares/
+│ └── cors.js
 │
-├── business/
-│ ├── services/
-│ └── validators/
+├── frontend/ # Client (Local)
+│ ├── index.html
+│ ├── css/
+│ │ └── style.css
+│ └── js/
+│ ├── api.js
+│ └── app.js
 │
-├── data/
-│ ├── repositories/
-│ └── database/
-│
-server.js
+└── README.md
 
-
-### 🔹 Presentation Layer
-- จัดการ HTTP Request / Response
-- Routes, Controllers, Middleware
-- ไม่เขียน Business Logic
-
-### 🔹 Business Layer
-- ประมวลผล Business Logic
-- ตรวจสอบความถูกต้องของข้อมูล (Validators)
-- ไม่ผูกกับ Express หรือ Database
-
-### 🔹 Data Layer
-- ติดต่อฐานข้อมูล SQLite
-- Repository Pattern
-- แยก SQL ออกจาก Business Logic
+yaml
+คัดลอกโค้ด
 
 ---
 
-## 🔄 Refactoring Summary
+## ⚙️ Backend (Server)
 
-### ❌ Problems (Monolithic Architecture)
-- โค้ดปนกันหลาย Concern
-- แก้ไขยาก
-- ทดสอบยาก
-- ขยายระบบลำบาก
+Backend ถูกพัฒนาโดยใช้ **Node.js และ Express**  
+ทำหน้าที่เป็น REST API สำหรับจัดการข้อมูลนักศึกษา
 
-### ✅ Solution
-- แยก Layer ชัดเจน
-- Business Logic ไม่ผูกกับ HTTP
-- Database แยกจาก Logic
-- โครงสร้างรองรับการขยายในอนาคต
+### คุณสมบัติ
+- CRUD นักศึกษา
+- Update GPA
+- Update Status
+- ใช้ JSON เป็นรูปแบบข้อมูล
+- มี CORS Middleware เพื่อรองรับ Client จากต่าง Origin
 
-### 🌟 Benefits
-- ดูแลรักษาง่าย
-- ทีมทำงานแยกกันได้
-- ทดสอบแต่ละ Layer ได้
-- รองรับการเพิ่ม Feature ใหม่
-
----
-
-## ▶️ How to Run
-
+### การรัน Backend
 ```bash
+cd backend
 npm install
-npm start
+node server.js
+Backend จะรันที่:
 
-จากนั้นเปิดเบราว์เซอร์:
-
+arduino
+คัดลอกโค้ด
 http://localhost:3000
+🌐 Frontend (Client)
+Frontend พัฒนาโดยใช้ HTML, CSS และ JavaScript (Vanilla JS)
+ทำหน้าที่เป็น Client สำหรับเรียกใช้งาน REST API จาก Backend
 
-🛠 Technologies Used
+การรัน Frontend
+bash
+คัดลอกโค้ด
+cd frontend
+python3 -m http.server 8000
+เข้าใช้งานผ่าน Browser:
 
-Node.js
+arduino
+คัดลอกโค้ด
+http://localhost:8000
+🔗 การสื่อสารระหว่าง Client–Server
+Frontend เรียก API ผ่าน fetch
 
-Express.js
+ใช้ HTTP Methods:
 
-SQLite
+GET
 
-JavaScript (ES6)
+POST
 
-📚 Course Requirement
+PUT
 
-โปรเจกต์นี้เป็นส่วนหนึ่งของรายวิชา
-ENGSE207 Software Architecture
-เพื่อฝึกการออกแบบระบบแบบ Layered Architecture
+PATCH
+
+DELETE
+
+ส่งข้อมูลในรูปแบบ JSON
+
+Backend ตอบกลับเป็น JSON
+
+🚀 การ Deploy บน Virtual Machine
+ในระบบจริง:
+
+Backend สามารถนำไปรันบน Virtual Machine
+
+Frontend จะเชื่อมต่อ Backend ผ่าน IP Address ของ VM
+
+ต้องเปิด CORS เพื่อให้ Client เชื่อมต่อได้
+
+ตัวอย่าง:
+
+nginx
+คัดลอกโค้ด
+Frontend (Local) → http://<VM-IP>:3000/api/students
+📝 สรุป
+โปรเจกต์นี้แสดงให้เห็นการ Refactor ระบบจาก
+Layered Architecture → Client–Server Architecture
+
+โดยมีการ:
+
+แยก Frontend และ Backend ชัดเจน
+
+ใช้ REST API เป็นตัวกลาง
+
+รองรับการ Deploy บน VM
+
+เข้าใจหลักการ Client–Server ตามที่เรียนในรายวิชา ENGSE207
